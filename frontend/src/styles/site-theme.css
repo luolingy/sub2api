@@ -1,0 +1,139 @@
+/*
+ * Site theme — admin-configured background image + glass surfaces.
+ * Ported from new-api's site-theme plugin and adapted to Sub2API's Tailwind
+ * utility surface tokens. Nothing here applies unless <body> carries
+ * `data-site-theme-background="true"` / `data-site-theme-glass="true"`
+ * (set by src/utils/siteTheme.ts).
+ */
+
+body[data-site-theme-background='true'] {
+  --site-theme-image-overlay: linear-gradient(
+    color-mix(in srgb, #f8fafc 58%, transparent),
+    color-mix(in srgb, #f8fafc 72%, transparent)
+  );
+  --site-theme-surface: #ffffff;
+  --site-theme-surface-border: 255 255 255;
+  background-color: transparent;
+  /* Force a stacking context so the fixed ::before layer (z-index:-1) paints
+   * above the root canvas on WebKit. */
+  isolation: isolate;
+}
+
+.dark body[data-site-theme-background='true'] {
+  --site-theme-image-overlay: linear-gradient(
+    color-mix(in srgb, #020617 62%, transparent),
+    color-mix(in srgb, #020617 76%, transparent)
+  );
+  --site-theme-surface: #1e293b;
+  --site-theme-surface-border: 148 163 184;
+}
+
+/* Viewport-sized fixed layer behind every page. */
+body[data-site-theme-background='true']::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    var(--site-theme-image-overlay), var(--site-theme-background-image);
+  background-position: var(--site-theme-background-position, left center);
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 767px), (orientation: portrait) {
+  body[data-site-theme-background='true']::before {
+    background-image:
+      var(--site-theme-image-overlay),
+      var(
+        --site-theme-background-image-portrait,
+        var(--site-theme-background-image)
+      );
+  }
+}
+
+/* Page shells that paint an opaque surface over the body: clear them so the
+ * fixed image layer stays visible. */
+body[data-site-theme-background='true'] .site-page-root {
+  background-color: transparent;
+  background-image: none;
+}
+
+body[data-site-theme-background='true'] .app-bg-decoration {
+  display: none;
+}
+
+/* Glass panels — one opacity slider (--site-theme-card-opacity) governs the
+ * whole surface set. */
+body[data-site-theme-glass='true'] .card,
+body[data-site-theme-glass='true'] .card-glass,
+body[data-site-theme-glass='true'] .glass,
+body[data-site-theme-glass='true'] .glass-card,
+body[data-site-theme-glass='true'] .sidebar,
+body[data-site-theme-glass='true'] .modal-content,
+body[data-site-theme-glass='true'] .dialog-container,
+body[data-site-theme-glass='true'] .dropdown,
+body[data-site-theme-glass='true'] .toast,
+body[data-site-theme-glass='true'] .table-scroll-container,
+body[data-site-theme-glass='true'] .settings-tabs-shell,
+body[data-site-theme-glass='true'] [class~='bg-white'][class~='border']:not([class~='rounded-full']),
+body[data-site-theme-glass='true'] [class~='bg-white'][class~='shadow-lg'],
+body[data-site-theme-glass='true'] [class~='bg-white'][class~='shadow-xl'],
+body[data-site-theme-glass='true'] [class~='bg-white'][class~='shadow-2xl'],
+body[data-site-theme-glass='true'] [class~='bg-white'][class~='shadow-md'] {
+  background-color: color-mix(
+    in srgb,
+    var(--site-theme-surface) var(--site-theme-card-alpha, 50%),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+body[data-site-theme-glass='true'] .sidebar {
+  border-right-color: color-mix(in srgb, rgb(var(--site-theme-surface-border)) 30%, transparent);
+  box-shadow: 0 6px 24px -12px rgb(0 0 0 / 0.25);
+}
+
+body[data-site-theme-glass='true'] .card,
+body[data-site-theme-glass='true'] .card-glass,
+body[data-site-theme-glass='true'] .glass-card {
+  border-color: color-mix(in srgb, rgb(var(--site-theme-surface-border)) 35%, transparent);
+}
+
+body[data-site-theme-glass='true'] .modal-content,
+body[data-site-theme-glass='true'] .dialog-container {
+  border-color: color-mix(in srgb, rgb(var(--site-theme-surface-border)) 30%, transparent);
+}
+
+/* Header glass is already translucent; keep it in step with the slider. */
+body[data-site-theme-glass='true'] header.glass {
+  background-color: color-mix(
+    in srgb,
+    var(--site-theme-surface) var(--site-theme-card-alpha, 50%),
+    transparent
+  );
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body[data-site-theme-glass='true'] .card,
+  body[data-site-theme-glass='true'] .card-glass,
+  body[data-site-theme-glass='true'] .glass,
+  body[data-site-theme-glass='true'] .glass-card,
+  body[data-site-theme-glass='true'] .sidebar,
+  body[data-site-theme-glass='true'] .modal-content,
+  body[data-site-theme-glass='true'] .dialog-container,
+  body[data-site-theme-glass='true'] .dropdown,
+  body[data-site-theme-glass='true'] .toast,
+  body[data-site-theme-glass='true'] .table-scroll-container,
+  body[data-site-theme-glass='true'] .settings-tabs-shell,
+  body[data-site-theme-glass='true'] [class~='bg-white'][class~='border']:not([class~='rounded-full']),
+  body[data-site-theme-glass='true'] [class~='bg-white'][class~='shadow-lg'],
+  body[data-site-theme-glass='true'] [class~='bg-white'][class~='shadow-xl'],
+  body[data-site-theme-glass='true'] [class~='bg-white'][class~='shadow-2xl'],
+  body[data-site-theme-glass='true'] [class~='bg-white'][class~='shadow-md'] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

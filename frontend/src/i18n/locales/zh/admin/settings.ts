@@ -720,7 +720,39 @@ export default {
         compactHome: '简洁首页',
         compactHomeHint: '未设置自定义首页内容时，展示简洁的站点信息页面。',
         hideCcsImportButton: '隐藏 CCS 导入按钮',
-        hideCcsImportButtonHint: '启用后将在 API Keys 页面隐藏"导入 CCS"按钮'
+        hideCcsImportButtonHint: '启用后将在 API Keys 页面隐藏"导入 CCS"按钮',
+        siteTheme: {
+          title: '站点主题',
+          description: '自定义背景图与玻璃拟态界面，仅保存在当前浏览器',
+          backgroundImage: '横屏背景图',
+          backgroundImagePlaceholder: '/branding/site-bg.webp 或 https://example.com/bg.jpg',
+          backgroundImageHint: '在桌面端及横屏手机等宽屏上显示。留空则关闭站点主题。',
+          portraitImage: '竖屏背景图',
+          portraitImagePlaceholder: 'https://example.com/bg-portrait.jpg',
+          portraitImageHint: '在窄屏或竖屏设备上显示。留空则复用横屏背景图。',
+          uploadImage: '上传图片',
+          removeImage: '移除图片',
+          backgroundPosition: '背景焦点',
+          backgroundPositionHint: '画面被裁切时保留图片的哪个区域，横屏与竖屏背景共用此焦点。',
+          glassCards: '玻璃卡片样式',
+          glassCardsHint: '在背景图上为卡片、弹层与侧边栏启用磨砂玻璃表面。',
+          cardOpacity: '卡片不透明度',
+          cardOpacityHint: '玻璃面板（卡片、弹层、侧边栏）的不透明度，数值越低背景图透出越多。',
+          apply: '应用主题',
+          reset: '恢复默认',
+          browserScopedHint: '主题保存在当前浏览器（localStorage）中，对所有页面生效。',
+          positions: {
+            left_top: '左上',
+            center_top: '上中',
+            right_top: '右上',
+            left_center: '左中',
+            center: '居中',
+            right_center: '右中',
+            left_bottom: '左下',
+            center_bottom: '下中',
+            right_bottom: '右下'
+          }
+        }
       },
       purchase: {
         title: '充值/订阅页面',

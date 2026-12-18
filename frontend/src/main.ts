@@ -6,6 +6,7 @@ import i18n, { initI18n } from './i18n'
 import { useAppStore } from '@/stores/app'
 import { updateFavicon } from '@/utils/branding'
 import { isIOSDevice } from '@/utils/device'
+import { applyStoredSiteTheme } from '@/utils/siteTheme'
 import './style.css'
 
 function initIOSViewportZoomFix() {
@@ -33,6 +34,8 @@ function initThemeClass() {
 async function bootstrap() {
   // Apply theme class globally before app mount to keep all routes consistent.
   initThemeClass()
+  // Apply the persisted site theme (background image + glass surfaces) before mount.
+  applyStoredSiteTheme()
   initIOSViewportZoomFix()
 
   const app = createApp(App)

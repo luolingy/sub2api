@@ -725,7 +725,39 @@ export default {
         compactHome: 'Compact Home Page',
         compactHomeHint: 'Show a restrained site identity page when no custom home page content is set.',
         hideCcsImportButton: 'Hide CCS Import Button',
-        hideCcsImportButtonHint: 'When enabled, the "Import to CCS" button will be hidden on the API Keys page'
+        hideCcsImportButtonHint: 'When enabled, the "Import to CCS" button will be hidden on the API Keys page',
+        siteTheme: {
+          title: 'Site Theme',
+          description: 'Custom background image and glass surfaces, stored in this browser only',
+          backgroundImage: 'Landscape Background Image',
+          backgroundImagePlaceholder: '/branding/site-bg.webp or https://example.com/bg.jpg',
+          backgroundImageHint: 'Shown on wide screens such as desktop and phones held sideways. Leave empty to turn the site theme off.',
+          portraitImage: 'Portrait Background Image',
+          portraitImagePlaceholder: 'https://example.com/bg-portrait.jpg',
+          portraitImageHint: 'Shown on narrow or upright screens. Leave empty to reuse the landscape image.',
+          uploadImage: 'Upload Image',
+          removeImage: 'Remove Image',
+          backgroundPosition: 'Background Focus Point',
+          backgroundPositionHint: 'Which part of each image stays visible when the screen crops it. Both background images share this focus point.',
+          glassCards: 'Glass Card Style',
+          glassCardsHint: 'Frosted card, popover, and sidebar surfaces on top of the background image.',
+          cardOpacity: 'Card Opacity',
+          cardOpacityHint: 'Opacity of the glass panels (cards, popovers, sidebar). Lower values let more of the background image show through.',
+          apply: 'Apply Theme',
+          reset: 'Reset to Default',
+          browserScopedHint: 'The theme is saved in this browser (localStorage) and applies to every page.',
+          positions: {
+            left_top: 'Top left',
+            center_top: 'Top center',
+            right_top: 'Top right',
+            left_center: 'Left center',
+            center: 'Center',
+            right_center: 'Right center',
+            left_bottom: 'Bottom left',
+            center_bottom: 'Bottom center',
+            right_bottom: 'Bottom right'
+          }
+        }
       },
       purchase: {
         title: 'Recharge / Subscription Page',
