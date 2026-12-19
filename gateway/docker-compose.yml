@@ -1,0 +1,39 @@
+# 把网关插到现有 deploy/docker-compose.yml 前面的示例。
+#
+# 用法（从仓库根目录）：
+#   docker compose -f deploy/docker-compose.yml -f gateway/docker-compose.yml up -d
+#
+# 要点：
+#   - 网关容器和 sub2api 在同一个 docker network（sub2api-network）上，
+#     GATEWAY_UPSTREAM 用服务名 http://sub2api:8080，不经过宿主机。
+#   - sub2api 只监听容器网络，公网入口指向网关的 18082 端口。
+#   - sub2api 需要信任网关来源的转发头，否则它看到的客户端 IP 是网关容器 IP：
+#     在 sub2api 的 config.yaml / 环境变量里设置 server.trusted_proxies 包含网关容器网段。
+#   - 两个 compose 文件合并时，网关服务只新增、不覆盖 sub2api 的既有配置。
+
+services:
+  gateway:
+    build:
+      context: ./gateway
+      args: {}
+    image: sub2api-gateway:local
+    container_name: sub2api-gateway
+    restart: unless-stopped
+    environment:
+      GATEWAY_LISTEN: "0.0.0.0:18082"
+      GATEWAY_UPSTREAM: "http://sub2api:8080"
+      GATEWAY_CONFIG: "/etc/sub2api-gateway/config.json"
+      GATEWAY_IMAGE_TASK_STORAGE: "/var/lib/sub2api-gateway/image-tasks"
+    ports:
+      # 把公网入口指向这里；sub2api 的 8080 不再直接暴露到公网
+      - "18082:18082"
+    volumes:
+      - ./gateway/config.example.json:/etc/sub2api-gateway/config.json:ro
+      - gateway-image-tasks:/var/lib/sub2api-gateway/image-tasks
+    depends_on:
+      - sub2api
+    networks:
+      - sub2api-network
+
+volumes:
+  gateway-image-tasks:

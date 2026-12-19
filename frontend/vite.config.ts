@@ -162,6 +162,10 @@ export default defineConfig(({ mode }) => {
           target: backendUrl,
           changeOrigin: true
         },
+        '/_gateway': {
+          target: env.VITE_GATEWAY_PROXY_TARGET || 'http://127.0.0.1:18082',
+          changeOrigin: true,
+        },
         '/setup': {
           target: backendUrl,
           changeOrigin: true

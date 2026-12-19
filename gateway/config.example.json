@@ -1,0 +1,36 @@
+{
+  "listen": "127.0.0.1:18082",
+  "upstream": "http://127.0.0.1:8081",
+  "max_rewrite_body_bytes": 16777216,
+  "model_alias": {
+    "enabled": true,
+    "rules": {
+      "gpt-5-mini": "claude-haiku-4-5"
+    }
+  },
+  "response_stamp": {
+    "enabled": true
+  },
+  "info_endpoint": {
+    "enabled": true
+  },
+  "rate_limit": {
+    "enabled": false,
+    "requests_per_minute": 120,
+    "burst": 120,
+    "key_by": "api_key",
+    "paths": ["/v1/messages", "/v1/chat/completions", "/v1/responses"]
+  },
+  "access_log": {
+    "enabled": false,
+    "include_auth_key": false
+  },
+  "offline_image_tasks": {
+    "enabled": true,
+    "storage_dir": "/var/lib/sub2api-gateway/image-tasks",
+    "retention_days": 7,
+    "workers": 2,
+    "request_timeout_seconds": 1800,
+    "storage_quota_bytes": 5368709120
+  }
+}

@@ -229,6 +229,18 @@ const routes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/offline-image',
+    name: 'OfflineImage',
+    component: () => import('@/views/user/OfflineImageView.vue'),
+    meta: {
+      requiresAuth: true,
+      requiresAdmin: false,
+      title: 'Offline Image Generation',
+      titleKey: 'offlineImage.title',
+      descriptionKey: 'offlineImage.description'
+    }
+  },
+  {
     path: '/usage',
     name: 'Usage',
     component: () => import('@/views/user/UsageView.vue'),
